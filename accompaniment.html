@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accompagnement — Exemple</title>
+  <style>
+    :root {
+      --accent-purple: #cdb7ff;
+      --circle-purple: #a889f7;
+      --bg: #f6f1ff;
+      --green: #00c66b;
+      --yellow: #ffeb3b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      padding: 30px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1180px;
+      background: var(--bg);
+      border-radius: 22px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(8, 12, 20, 0.04);
+      position: relative;
+      overflow: visible;
+      flex-wrap: wrap;
+      padding: 30px;
+    }
+
+    /* LEFT */
+    .left {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 20px;
+    }
+
+    .bg-circle {
+      position: absolute;
+      left: 100px;
+      top: -2px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: var(--circle-purple);
+      z-index: 0;
+    }
+
+    .person {
+      position: relative;
+      z-index: 1;
+      width: 300px;
+      max-width: 60%;
+      height: auto;
+      object-fit: cover;
+      transform: translateX(-10px);
+    }
+
+    /* Chart box */
+    .chart-box {
+      position: absolute;
+      left: 140px;
+      bottom: -12px;
+      width: 270px;
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 18px rgba(10, 20, 40, 0.08);
+      z-index: 2;
+      font-size: 13px;
+    }
+
+    .chart-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chart-top .title {
+      font-weight: 700;
+      color: #111;
+      font-size: 13px;
+    }
+
+    .chart-top .date {
+      font-size: 11px;
+      color: #9b9b9b;
+      text-align: center;
+      flex: 1;
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 12px;
+    }
+
+    /* RIGHT */
+    .right {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .right h2 {
+      font-weight: 400px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    /* yellow oval highlight */
+    .highlight {
+      display: inline-block;
+      border: 2px solid yellow;
+      padding: 9px 29px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+      margin-left: 6px;
+      color: #111;
+    }
+
+    .right p {
+      color: #333;
+      margin-top: 25px;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 620px;
+    }
+
+    .right p strong {
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 28px;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(0, 198, 107, 0.12);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+      background: #00b35f;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .bg-circle {
+        width: 280px;
+        height: 280px;
+        left: 20px;
+        top: -12px;
+      }
+
+      .person {
+        width: 220px;
+        transform: translateX(0);
+      }
+
+      /* .chart-box {
+        left: 8px;
+        bottom: -10px;
+        width: 220px;
+      } */
+      .chart-box {
+      position: absolute;
+      left: 140px;
+      bottom: -12px;
+      width: 270px;
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 18px rgba(10, 20, 40, 0.08);
+      z-index: 2;
+      font-size: 13px;
+    }
+
+      .right h2 {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .left {
+        padding: 0;
+        order: 1;
+      }
+
+      .bg-circle {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 20px;
+        width: 220px;
+        height: 220px;
+      }
+
+      .person {
+        width: 180px;
+        max-width: 70%;
+        margin-left: 100px;
+      }
+
+      /* .chart-box {
+        position: static;
+        margin: 26px auto 0;
+        width: 100%;
+        max-width: 280px;   
+      } */
+       .chart-box {
+      position: absolute;
+      left: 10px;
+      bottom: -100px;
+      width: 270px;
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 18px rgba(10, 20, 40, 0.08);
+      z-index: 2;
+      font-size: 13px;;
+    }
+
+      .right {
+        order: 2;
+        margin-top: 100px;
+      }
+
+      .right h2 {
+        font-size: 18px;
+        line-height: 1.4;
+      }
+
+      .right p {
+        font-size: 15px;
+        margin-top: 20px;
+      }
+
+      .right p strong{
+        font-size: 20px;
+        margin-top: 25px;
+      }
+
+      .btn {
+        margin-top: 22px;
+        font-size: 14px;
+        padding: 10px 18px;
+      }
+    }
+
+    canvas {
+      display: block;
+    }
+/* 
+    @media (max-width: 1024px) {
+
+    }
+
+    @media (max-width: 768px) {
+        
+    }
+
+    @media (max-width: 480px) {
+
+    } */
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- LEFT -->
+    <div class="left">
+      <div class="bg-circle" aria-hidden="true"></div>
+      <img class="person" src="images/4.png" alt="Person" />
+      <div class="chart-box" role="region" aria-label="Coûts chart">
+        <div class="chart-top">
+          <div class="title">Coûts</div>
+          <div class="date">Aou. 22 - Sep. 22</div>
+        </div>
+        <canvas id="costChart" class="chart-canvas" role="img" aria-label="Graphique des coûts"></canvas>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <h2>🤝 Vous êtes <span class="highlight">accompagné</span> par nos équipes</h2>
+      <p>
+        <strong>La compta devient simple</strong><br />
+        Tout au long de l’année vous pouvez contacter votre conseiller dédié (Léa,
+        Morgane, Omar…) qui vous répondra.
+      </p>
+      <a href="#" class="btn" id="requestQuote">Demander mon devis !</a>
+    </div>
+  </div>
+
+  <!-- jQuery + Chart.js -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+  <script>
+    $(function () {
+      const labels = ["24 Aou", "31 Aou", "07 Sep.", "14 Sep.", "21 Sep."];
+      const dataPoints = [5, 3.5, 7, 5.5, 8];
+      const ctx = document.getElementById("costChart").getContext("2d");
+
+      const badgePlugin = {
+        id: "badgePlugin",
+        afterDatasetsDraw(chart) {
+          const meta = chart.getDatasetMeta(0);
+          if (!meta?.data?.length) return;
+          const lastEl = meta.data[meta.data.length - 1];
+          const x = lastEl.x, y = lastEl.y;
+          if (!x || !y) return;
+
+          const ctx2 = chart.ctx;
+          ctx2.save();
+
+          const text = "+12.5%";
+          ctx2.font = "700 11px Inter, Arial, sans-serif";
+          const textWidth = ctx2.measureText(text).width;
+          const paddingX = 10, paddingY = 6;
+          const rectW = textWidth + paddingX * 2, rectH = 22;
+
+          let rectX = x + 8;
+          const chartRight = chart.chartArea.right;
+          if (rectX + rectW + 6 > chartRight) rectX = x - rectW - 8;
+          const rectY = y - rectH - 6;
+
+          ctx2.beginPath();
+          ctx2.fillStyle = "#00c66b";
+          ctx2.shadowColor = "rgba(0,0,0,0.12)";
+          ctx2.shadowBlur = 6;
+          const r = 12;
+          ctx2.moveTo(rectX + r, rectY);
+          ctx2.arcTo(rectX + rectW, rectY, rectX + rectW, rectY + rectH, r);
+          ctx2.arcTo(rectX + rectW, rectY + rectH, rectX, rectY + rectH, r);
+          ctx2.arcTo(rectX, rectY + rectH, rectX, rectY, r);
+          ctx2.arcTo(rectX, rectY, rectX + rectW, rectY, r);
+          ctx2.closePath();
+          ctx2.fill();
+
+          ctx2.fillStyle = "#fff";
+          ctx2.textBaseline = "middle";
+          ctx2.fillText(text, rectX + paddingX, rectY + rectH / 2 + 0.5);
+
+          ctx2.restore();
+        }
+      };
+
+      const chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [{
+            label: "Coûts",
+            data: dataPoints,
+            borderColor: "#3b82f6",
+            backgroundColor: "rgba(59,130,246,0.06)",
+            borderWidth: 2.2,
+            pointBackgroundColor: "#3b82f6",
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.35,
+            fill: false
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          animations: { tension: { duration: 600 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#707070", font: { size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              min: 0,
+              max: 8,
+              ticks: { stepSize: 2, color: "#9b9b9b", font: { size: 11 } },
+              grid: { color: "rgba(200,200,200,0.06)", drawBorder: false }
+            }
+          },
+          layout: { padding: { left: 0, right: 8, top: 0, bottom: 0 } }
+        },
+        plugins: [badgePlugin]
+      });
+
+      $("#requestQuote").on("click", function (e) {
+        e.preventDefault();
+        alert("Devis demandé !");
+      });
+
+      let resizeTimeout;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => chart.resize(), 150);
+      });
+    });
+  </script>
+</body>
+</html>

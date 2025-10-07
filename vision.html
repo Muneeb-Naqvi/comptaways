@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comptaways - Vision</title>
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Arial", sans-serif;
+      background: #fff;
+      color: #111;
+      line-height: 1.6;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 60px 8%;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- LEFT TEXT ---------- */
+    .left {
+      flex: 1 1 300px;
+      min-width: 280px;
+    }
+
+    .left h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .left h1 span {
+      text-decoration: underline;
+      text-decoration-color: #00c66b;
+      text-underline-offset: 8px;
+    }
+
+    .left p {
+      color: #444;
+      margin-bottom: 1px;
+      font-size: 13px;
+    }
+
+    /* ---------- IMAGE CENTER ---------- */
+    .center {
+      flex: 1;
+      position: relative;
+      border-radius: 200px;
+      overflow: hidden;
+      height: 600px;
+      min-width: 320px;
+      background: #eee;
+    }
+    .center img.main-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Panda badge TOP-LEFT with purple border */
+    .panda-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 100px;
+      height: 100px;
+      border: 6px solid #a889f7; /* purple border */
+      border-radius: 50%;
+      background: #a889f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .panda-badge img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* ---------- RIGHT VISION ---------- */
+    .right {
+      flex: 1 1 300px;
+      min-width: 280px;
+    }
+
+    .right h2 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .vision-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+      margin-right: 50px;
+
+    }
+
+    .vision-item img {
+      width: 30px;
+      height: 38px;
+      
+    }
+
+    .vision-item p {
+      font-size: 13px;
+      color: #333;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 992px) {
+      .container {
+        flex-direction: column;
+        text-align: left;
+      }
+
+      .right, .left {
+        text-align: left;
+        align-items: left;
+        justify-content: left;
+        padding: 5px 10px;
+        margin-top: -20px;
+
+      } 
+
+      .left h1{
+        font-size: 20px;
+      }
+
+      .left p{
+        font-size: 13px;
+        text-align: left;
+      }
+
+      .vision-item {
+        justify-content: center;
+        text-align: left;
+      }
+
+      .center {
+        height: 400px;
+      }
+
+      .center img.main-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block; 
+      }
+
+      .panda-badge {
+        width: 80px;
+        height: 80px;
+        border: 4px solid #a889f7;
+        top: 10px;
+        left: 10px;
+      }
+
+      .panda-badge img {
+        width: 55px;
+        height: 55px;
+      }
+
+      .vision-item p {
+      font-size: 15px;
+      color: #333;
+    }
+    }
+
+    @media (max-width: 600px) {
+      .center {
+        height: 300px;
+      }
+
+      .panda-badge {
+        width: 70px;
+        height: 70px;
+        border: 3px solid #a889f7;
+      }
+
+      .panda-badge img {
+        width: 45px;
+        height: 45px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="container">
+
+    <!-- LEFT TEXT -->
+    <div class="left">
+      <h1>🎉 De nombreux entrepreneurs<br>
+        comme vous <span>rejoignent</span><br>
+        Comptaways
+      </h1>
+      <p>Aujourd'hui, l’entrepreneur a besoin d’être accompagné.</p>
+      <p> Avec Comptaways vous ne renoncez pas au conseil en choisissant un cabinet </p>
+      <p>en ligne. Nous faisons les deux.</p>
+      <p>Contactez-nous. Discutons de votre projet.</p>
+    </div>
+
+    <!-- CENTER IMAGE -->
+    <div class="center">
+      <div class="panda-badge">
+        <img src="images/panda1.png" alt="Panda">
+      </div>
+      <img class="main-photo" src="images/6.jpg" alt="Entrepreneur">
+    </div>
+
+    <!-- RIGHT VISION -->
+    <div class="right">
+      <h2>Notre vision</h2>
+
+      <div class="vision-item">
+        <img src="images/icon1.PNG" alt="Puzzle Icon">
+        <p>Nous nous engageons à rendre la comptabilité simple pour les entrepreneurs.</p>
+      </div>
+
+      <div class="vision-item">
+        <img src="images/icon2.PNG" alt="Eco Icon">
+        <p>Comptaways est un service 100% en ligne, 100% digital, 100% eco friendly.</p>
+      </div>
+
+      <div class="vision-item">
+        <img src="images/icon3.PNG" alt="Lightbulb Icon">
+        <p>Nous nous engageons à proposer toujours les solutions les plus innovantes et à vous faire gagner du temps en simplifiant la comptabilité et l’administratif.</p>
+      </div>
+
+      <div class="vision-item">
+        <img src="images/icon4.PNG" alt="User Satisfaction Icon">
+        <p>Nous ne négligeons pas l’accompagnement du client car sa satisfaction reste notre priorité.</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos banques partenaires</title>
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Arial", sans-serif;
+      background: #fff;
+      color: #222;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    section {
+      position: relative;
+      padding: 60px 20px;
+      text-align: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* --- Title --- */
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 15px;
+      margin-top: 40px;
+    }
+    h2 span {
+      text-decoration: underline;
+      text-decoration-color: #cdb7ff;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    p.subtitle {
+      max-width: 650px;
+      margin: 0 auto 50px;
+      font-size: 14px;
+      color: #555;
+      margin-top: 40px;
+    }
+
+    /* --- Grid of banks --- */
+    .banks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .bank-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bank-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .bank-card img {
+      max-width: 180px;
+      max-height: 80px;
+      object-fit: contain;
+    }
+
+    /* --- Background circles --- */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .circle.left {
+      width: 370px;
+      height: 400px;
+      background: rgb(163, 222, 241);
+      top: 50%;
+      left: -420px;
+      transform: translateY(-50%);
+      margin-top: 120px;
+    }
+    .circle.right {
+      width: 300px;
+      height: 300px;
+      background: #ffe0d2;
+      margin-top: -190px;
+      right: -380px;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 1024px) {
+      .circle.left {
+        width: 250px;
+        height: 270px;
+        left: -250px;
+      }
+      .circle.right {
+        width: 200px;
+        height: 200px;
+        right: -200px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 1.6rem;
+      }
+      .bank-card img {
+        max-width: 120px;
+      }
+      .circle.left, .circle.right {
+        display: none; /* hide circles on tablet/mobile */
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 40px 15px;
+      }
+      h2 {
+        font-size: 26px;
+        text-align: center;
+      }
+      p.subtitle {
+        font-size: 20px;
+        margin-top: 20px;
+        text-align: left;
+        align-items: left;
+      }
+      .banks-grid {
+        grid-template-columns: 1fr 1fr; /* 2 per row */
+        gap: 15px;
+      }
+      .bank-card img {
+        max-width: 90px;
+      }
+      .bank-card span {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <!-- Background shapes -->
+    <div class="circle left"></div>
+    <div class="circle right"></div>
+
+    <!-- Heading -->
+    <h2>👉 Nos <span> banques </span> partenaires</h2>
+    <p class="subtitle">
+      Notre application se connecte à toutes les banques les plus courantes.<br>
+      Vos flux bancaires remontent automatiquement sur notre application.
+    </p>
+
+    <!-- Bank logos -->
+    <div class="banks-grid">
+      <div class="bank-card"><img src="images/11.webp" alt="Société Générale"></div>
+      <div class="bank-card"><img src="images/12.png" alt="Crédit du Nord"></div>
+      <div class="bank-card"><img src="images/13.png" alt="Crédit Mutuel"></div>
+      <div class="bank-card"><img src="images/14.png" alt="BNP Paribas"></div>
+      <div class="bank-card"><img src="images/15.png" alt="CIC"></div>
+      <div class="bank-card"><img src="images/16.png" alt="Banque Populaire"></div>
+      <div class="bank-card"><img src="images/17.svg" alt="Caisse d'Épargne"></div>
+      <div class="bank-card"><img src="images/18.jpg" alt="Crédit Agricole"></div>
+      <div class="bank-card"><img src="images/19.jpg" alt="HSBC"></div>
+      <div class="bank-card"><span style="color:#00796B; font-weight:600;">Et plus encore ...</span></div>
+    </div>
+  </section>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    // Example jQuery hover animation
+    $(".bank-card").hover(
+      function() {
+        $(this).css("background", "#f9f9f9");
+      },
+      function() {
+        $(this).css("background", "#fff");
+      }
+    );
+  </script>
+</body>
+</html>

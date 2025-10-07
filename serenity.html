@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comptaways Serenity Section</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #fff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+
+    .serenity-container {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .serenity-bg-circles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    .serenity-circle-1 {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: rgba(144, 238, 144, 0.3);
+        border-radius: 50%;
+        top: -150px;
+        left: -200px;
+    }
+
+    .serenity-circle-2 {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: rgb(211, 244, 255);
+        border-radius: 50%;
+        /* bottom: -100px; */
+        left: -50px;
+        transform: translateX(-50%);
+        margin-top: 380px;
+    }
+
+    .serenity-circle-3 {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: rgb(255, 255, 224);
+        border-radius: 50%;
+        top: 100px;
+        right: -380px;
+    }
+
+    .serenity-title {
+        font-size: 36px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: -150px;
+        position: relative;
+    }
+
+    .serenity-title span {
+        padding-bottom: 2px;
+        border-radius: 3px;
+    }
+        .serenity-highlight {
+        position: relative;
+        display: inline-block;
+    }
+
+    .serenity-highlight:after {
+        background: url(https://www.comptaways.com/wp-content/uploads/2023/02/Vector-3.svg);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        content: '';
+        position: absolute;
+        width: 115%;
+        height: 78px;
+        left: 50%;
+        bottom: -10px; /* adjust for exact placement under text */
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .serenity-emoji {
+        margin-right: 10px;
+    }
+
+    .serenity-steps {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        max-width: 1000px;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .serenity-step-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        padding: 20px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .serenity-step-number {
+        background: rgb(135, 207, 255);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 5%;
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0 auto 15px;
+    }
+
+    .serenity-step-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .serenity-step-desc {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+    }
+
+    .serenity-button {
+        margin-top: 40px;
+        background-color: #00d084;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 1024px) {
+        .serenity-steps {
+            gap: 20px;
+            margin-top: 80px;
+        }
+        .serenity-step-card {
+            width: 250px;
+            padding: 15px;
+        }
+        .serenity-step-number {
+            width: 35px;
+            height: 35px;
+            font-size: 18px;
+        }
+        .serenity-step-title {
+            font-size: 16px;
+        }
+        .serenity-step-desc {
+            font-size: 12px;
+        }
+        .serenity-button {
+            padding: 10px 25px;
+            font-size: 13px;
+            top: 40px;
+        }
+       
+    }
+
+    @media (max-width: 768px) {
+        .serenity-title {
+            font-size: 23px;
+            padding: 10px 25px;
+        }
+        .serenity-steps {
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            
+        }
+        .serenity-step-card {
+            width: 90%;
+            max-width: 300px;
+        }
+        .serenity-button {
+            padding: 8px 20px;
+            font-size: 12px;
+            top: 40px;
+        }
+        
+    }
+
+    @media (max-width: 480px) {
+        .serenity-title {
+            font-size: 23px;
+            padding: 6px 15px;
+            top: 100px;
+        }
+        .serenity-step-card {
+            padding: 15px;
+            
+        }
+        .serenity-step-number {
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+        }
+        .serenity-step-title {
+            font-size: larger;
+            padding: 6px 15px;
+        }
+        .serenity-step-desc {
+            font-size: small;
+            padding: 6px 15px;
+        }
+        .serenity-button {
+            padding: 15px 32px;
+            font-size: 14px;
+            
+        }
+        .serenity-circle-2,.serenity-circle-3{
+            display: none;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="serenity-container">
+        <div class="serenity-bg-circles">
+            <!-- <div class="serenity-circle-1"></div> -->
+            <div class="serenity-circle-2"></div>
+            <div class="serenity-circle-3"></div>
+        </div>
+        <h1 class="serenity-title">
+            <span class="serenity-emoji">🤝</span>Un démarrage en <span class="serenity-highlight">toute sérénité</span>
+        </h1>
+        <div class="serenity-steps">
+            <div class="serenity-step-card">
+                <div class="serenity-step-number" style="background: rgba(135, 207, 255, 0.283);">1</div>
+                <div class="serenity-step-title">Connectez vos comptes et laissez vous guider</div>
+                <div class="serenity-step-desc">Notre application se synchronise gratuitement à votre compte bancaire professionnel. Pilotez votre entreprise grâce à nos indicateurs en temps réel !</div>
+            </div>
+            <div class="serenity-step-card">
+                <div class="serenity-step-number" style="background: rgba(42, 216, 132, 0.29);">2</div>
+                <div class="serenity-step-title">Nos experts-comptables vous conseillent</div>
+                <div class="serenity-step-desc">Nos experts-comptables répondent à vos interrogations. Ils vous conseillent sur l’optimisation de votre activité. Votre conseiller comptable (TVA...) s’occupe de vos déclarations (TVA...).</div>
+            </div>
+            <div class="serenity-step-card">
+                <div class="serenity-step-number" style="background: rgba(201, 178, 255, 0.283);">3</div>
+                <div class="serenity-step-title">Obtenez rapidement votre bilan certifié par un de nos expert-comptables</div>
+                <div class="serenity-step-desc">Votre bilan certifié par un expert-comptable, membre de l’ordre.</div>
+            </div>
+        </div>
+        <button class="serenity-button">Demander un devis</button>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    @media (max-width: 1024px) {
+
+    }
+
+    @media (max-width: 768px) {
+        
+    }
+
+    @media (max-width: 480px) {
+
+    }

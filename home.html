@@ -1,0 +1,89 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-section Import Example</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    section { padding: 60px 20px; }
+  </style>
+</head>
+<body>
+
+
+  <div id="Header"></div>
+
+  <div id="hero"></div>
+
+
+  <div id="about"></div>
+
+
+  <div id="services"></div>
+
+
+  <div id="footer"></div>
+
+
+  <div id="section6"></div>
+  <div id="section7"></div>
+  <div id="section8"></div>
+  <div id="section9"></div>
+  <div id="section10"></div>
+  <div id="section11"></div>
+  <div id="section12"></div>
+  <div id="section13"></div>
+
+  <script>
+
+    function loadSection(id, file) {
+      fetch(file)
+        .then(res => {
+          if (!res.ok) {
+            throw new Error(`Failed to load ${file}`);
+          }
+          return res.text();
+        })
+        .then(data => {
+          document.getElementById(id).innerHTML = data;
+
+          if (id === "Header") {
+            const hamburger = document.querySelector('.hamburger');
+            const menu = document.querySelector('.menu');
+            if (hamburger && menu) {
+              hamburger.addEventListener('click', () => {
+                menu.classList.toggle('active');
+              });
+            }
+          }
+        })
+        .catch(error => console.error(`Error loading ${file}:`, error));
+    }
+
+
+    loadSection("Header", "Header.html");
+    loadSection("hero", "hero.html");
+    loadSection("about", "about.html");
+    loadSection("services", "services.html");
+    loadSection("footer", "footer.html");
+
+
+    loadSection("section6", "6.html");
+    loadSection("section7", "7.html");
+    loadSection("section8", "8.html");
+    loadSection("section9", "9.html");
+    loadSection("section10", "10.html");
+    loadSection("section11", "11.html");
+    loadSection("section12", "12.html");
+    loadSection("section13", "13.html");
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+ -->

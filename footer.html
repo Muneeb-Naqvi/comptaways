@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footer Example</title>
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Arial", sans-serif;
+      background: #f2f2f2;
+      color: #222;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #fff;
+      padding: 50px 20px 15px;
+    }
+
+    .footer-container {
+      background: #eefcf5;
+      border-radius: 40px;
+      padding: 60px 50px;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    /* ---------- LOGO + TEXT ---------- */
+    .footer-logo img {
+      width: 55px;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* ---------- COLUMN HEADINGS ---------- */
+    .footer-col h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      position: relative;
+      display: inline-block;
+    }
+
+    
+
+    /* ---------- LINKS ---------- */
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #333;
+      transition: all 0.3s ease;
+    }
+
+    .footer-col ul li a:hover {
+      color: #24c76e;
+      padding-left: 4px;
+    }
+
+    /* ---------- CONTACT INFO ---------- */
+    .footer-contact p {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    /* ---------- BOTTOM BAR ---------- */
+    .footer-bottom {
+      text-align: center;
+      font-size: 13px;
+      color: #444;
+      margin-top: 30px;
+    }
+
+    .footer-bottom span {
+      color: #24c76e;
+      font-size: 14px;
+    }
+
+   /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 992px) {
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      footer {
+        width: 100%;
+        overflow: visible; 
+        }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding: 20px 12px;
+      }
+
+      .footer-logo {
+        margin-bottom: 25px;
+      }
+
+      .footer-col {
+        margin-bottom: 10px;
+        margin-top: 5px;
+      }
+
+      .footer-col h3 {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+
+      .footer-col h3::after {
+        width: 30px;
+      }
+
+      html, body {
+  height: 100%;
+  overflow-x: hidden; 
+  overflow-y: auto;   
+}
+
+footer {
+  width: 100%;
+  overflow: visible; 
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  footer {
+    padding-bottom: 50px; 
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    padding: 22px 13px;
+  }
+}
+.footer-col h3::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 300px;
+      height: 1px;
+      background: gray;
+      border-radius: 1px;
+    }
+
+    footer {
+  background: #eefcf5; 
+  padding: 60px 50px;
+  border-radius: 0;     
+}
+
+.footer-container {
+  background: none;
+  max-width: 1200px;
+}
+
+    } 
+
+      
+
+
+
+  </style>
+</head>
+<body>
+
+  <footer>
+    <div class="footer-container">
+      <!-- Logo + description -->
+      <div class="footer-logo">
+        <img src="images/panda1.png" alt="logo">
+        <h2>Comptaways.</h2>
+        <p>Comptaways est un cabinet inscrit à l'Ordre des Experts comptables 100 % en ligne.</p>
+      </div>
+
+      <!-- Site links -->
+      <div class="footer-col">
+        <h3>Notre site</h3>
+        <ul>
+          <li><a href="#">Comptabilité</a></li>
+          <li><a href="#">Créer mon entreprise</a></li>
+          <li><a href="#">Notre appli</a></li>
+          <li><a href="#">Tarifs</a></li>
+          <li><a href="#">Accès client</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal pages -->
+      <div class="footer-col">
+        <h3>Pages légales</h3>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+
+      <!-- Social media -->
+      <div class="footer-col">
+        <h3>Nous suivre</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col footer-contact">
+        <h3>Aide & Service client</h3>
+        <p>06 99 10 75 73</p>
+        <p>aide@comptaways.fr</p>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+      Made with <span>💚</span> by 4Beez - Agence de communication
+    </div>
+  </footer>
+
+</body>
+</html>

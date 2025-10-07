@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offre - Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: "Arial", sans-serif;
+      background: #fff;
+      color: #111;
+      line-height: 1.5;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 100px;   /* ✅ gap barhaya */
+      flex-wrap: wrap;
+      
+    }
+
+    .side-image {
+      flex: 1;
+      position: relative;
+      border-radius: 200px;
+      overflow: hidden;
+      height: 600px;
+      min-width: 260px;
+      background: #eee;
+    }
+    .side-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* --- Compact Overlay card with donut chart --- */
+    .overlay-card {
+      position: absolute;
+      right: 120px;
+      bottom: 40px;
+      height: 160px;
+      width: 160px;
+      /* background: #fff;
+      padding: 8px 6px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      width: 150px; */
+    }
+    /* .overlay-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #111;
+    }
+    .overlay-card p {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+    .overlay-card h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 8px;
+    } */
+
+    /* Donut Chart */
+    /* .donut {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #00c36f 0 25%,
+        #1b2a49 25% 50%,
+        #4cb8ff 50% 75%,
+        #ff6b6b 75% 100%
+      );
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .donut::before {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .donut span {
+      position: absolute;
+      font-size: 12px;
+      font-weight: 700;
+      color: #111;
+    } */
+
+    .center { flex: 1.6; min-width: 280px; }
+    .center h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.2;
+      color: #0f1720;
+    }
+    .center h1 span {
+      display: inline-block;
+      border: 2px solid #3aa9f5;
+      padding: 9px 29px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+      margin-left: 6px;
+      background: transparent;
+    }
+
+    /* Tabs */
+    .tabs { 
+      display: flex; 
+      gap: 10px; 
+      margin-bottom: 18px; 
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tab {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 22px;
+      border: 1px solid #e6e6e6;
+      text-align: center;
+      cursor: pointer;
+      font-size: 13px;
+      background: #fff;
+      transition: all .18s ease;
+      white-space: nowrap;
+    }
+    .tab:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+    .tab.active { background: #00c36f; color: #fff; border-color: #00c36f; }
+
+    .chosen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: orange;
+      font-weight: 700;
+      font-size: 14px;
+      gap: 6px;
+      white-space: nowrap;
+      flex: none;
+      margin: 0 8px;
+    }
+    .chosen::before {
+      content: "✔";
+      font-size: 14px;
+      color: orange;
+      font-weight: bold;
+      transform: rotate(-15deg);
+      display: inline-block;
+    }
+
+    .offer-card {
+      background: #fff;
+      border: 1px solid #f0f0f0;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.04);
+    }
+    .offer-card .price { font-size: 20px; font-weight: 800; color:black; margin-bottom:6px; }
+    .offer-card h2 { font-size: 28px; color:#00c36f; margin-bottom:8px; font-weight:800; }
+    .offer-card p { font-size: 14px; margin-bottom: 8px; color: #333; line-height:1.5; }
+
+    .included {
+      display: block;
+      text-align: left;
+      font-weight: 700;
+      text-decoration: underline;
+      margin: 32px 0 14px 0;
+      font-size: 14px;
+      color: #111;
+    }
+
+    .offer-card ul { list-style: none; padding-left: 0; margin: 0; }
+    .offer-card ul li {
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f6f6f6;
+      font-size: 14px;
+      color: #333;
+    }
+    .offer-card ul li::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgb(126, 206, 233);
+      display: block;
+    }
+    .offer-card ul li::after {
+      content: "✔";
+      position: absolute;
+      left: 12px;
+      top: 5px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.95);
+      font-weight: 700;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+
+    .offer-card a {
+      display: inline-block;
+      margin-top: 12px;
+      color: #00c36f;
+      font-size: 14px;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .panda {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #ffeb3b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(13,13,13,0.08);
+      z-index: 6;
+    }
+    .panda img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    /* ✅ Responsive */
+    @media (max-width: 900px) {
+      .container { gap: 50px; } /* ✅ tablet spacing */
+    }
+
+    @media (max-width: 600px) {
+      .container { flex-direction: column; gap: 32px; } /* ✅ mobile spacing barhaya */
+      .center { order: -1; width: 100%; flex: none; margin-left: 5px; margin-top: 50px; }
+      .side-image { display: none; }
+      .center h1 { font-size: 24px; text-align: center; }
+      .center h1 span { font-size: 22px; padding: 2px 8px; }
+      .tabs { justify-content:center; flex-wrap: wrap; gap: 6px; }
+      .tab { flex: none; min-width: 140px; }
+      .overlay-card {
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        padding: 10px 8px;
+        border-radius: 12px;
+      }
+      /* .overlay-card h4 { font-size: 13px; }
+      .overlay-card h2 { font-size: 14px; } */
+      .donut { width: 100px; height: 100px; }
+      .donut::before { width: 60px; height: 60px; }
+      .donut span { font-size: 11px; }
+      .offer-card { padding: 14px; }
+      .offer-card .price { font-size: 18px; }
+      .offer-card h2 { font-size: 20px; }
+      .tab { font-size: 12px; min-width: 120px; padding: 6px 8px; }
+      .donut { width: 90px; height: 90px; }
+      .donut::before { width: 55px; height: 55px; }
+      .donut span { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Image with Graph -->
+    <div class="side-image">
+      <img src="images/2.jpg" alt="Person travaillant" />
+      <div class="overlay-card">
+        <img src="images/offer.PNG" alt="offer graph" />
+        <!-- <h4>Dépenses du mois</h4>
+        <p>Total dépensé</p>
+        <h2>11 390 €</h2>
+        <div class="donut"><span>7 238.90 €</span></div> -->
+      </div>
+    </div>
+
+    <!-- Center Content -->
+    <div class="center">
+      <h1>
+        ✍️ Une offre <span>sans engagement</span><br>
+        adaptée à votre activité
+      </h1>
+
+      <div class="tabs">
+        <div class="tab active">Indépendant</div>
+        <div class="tab">Petite entreprise ou entreprise</div>
+        <div class="tab">Création</div>
+        <div class="chosen">Offre la plus choisie</div>
+      </div>
+
+      <div class="offer-card">
+        <div class="price">Dès 45€ HT / Mois</div>
+        <h2>Offre Small</h2>
+        <p>
+          Un Expert-Comptable Comptaways vous accompagne dans l’accompagnement
+          de votre entreprise individuelle avec un accès à notre application pro.
+        </p>
+
+        <div class="included">inclus dans l’offre</div>
+
+        <ul>
+          <li>Création de votre entreprise incluse</li>
+          <li>Application comptable offerte</li>
+          <li>Module de facturation</li>
+        </ul>
+
+        <a href="#">Consulter l’offre en détail →</a>
+      </div>
+    </div>
+
+    <!-- Right Image -->
+    <div class="side-image">
+      <img src="images/3.jpg" alt="Équipe travaillant" />
+      <div class="panda">
+        <img src="images/panda1.png" alt="panda icon" />
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

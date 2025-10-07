@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les avis de nos clients</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Arial", sans-serif;
+      background: #fff;
+      color: #222;
+    }
+
+  section.testimonials {
+      background: #e9fbf3;
+      padding: 60px 20px;
+      border-radius: 20px;
+      max-width: 1400px;
+      margin: 40px auto;
+      position: relative;
+      overflow: hidden;
+    }
+    
+
+    /* Decorative circle (bottom-right) */
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -20px;
+      right: -20px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at center, rgba(243,108,61,0.4), rgba(243,108,61,0.1));
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* Title */
+    .testimonials h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .testimonials h2 span {
+      background: none;
+      position: relative;
+      font-weight: bold;
+    }
+
+    .testimonials h2 span::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 45px;
+      border: 2px solid #f36c3d;
+      border-radius: 50%;
+      transform: skew(-10deg);
+    }
+
+    /* Slider wrapper */
+    .slider-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Arrows */
+    .arrow {
+      background: #2ecc71;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s ease;
+      z-index: 5;
+      
+    }
+
+    .arrow:hover {
+      background: #27ae60;
+    }
+
+    .arrow.left {
+      position: absolute;
+      left: 10px;
+    }
+
+    .arrow.right {
+      position: absolute;
+      right: 10px;
+    }
+
+    /* Slider */
+    .slider {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.5s ease;
+      overflow: hidden;
+    }
+
+    /* Card base style */
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+      transition: 0.3s ease;
+    }
+
+    /* Different sizes */
+    .card.small {
+      margin-top: 45px;
+      min-width: 230px;
+      max-width: 270px;
+      height: 220px;
+    }
+
+    .card.medium {
+      margin-top: 18px;
+      min-width: 240px;
+      max-width: 280px;
+      height: 270px;
+    }
+
+    .card.large {  
+      min-width: 350px;
+      max-width: 400px;
+      height: 300px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .card .role {
+      font-size: 14px;
+      margin-bottom: 15px;
+      display: block;
+      font-weight: bold;
+    }
+
+    .card .role.green { color: #27ae60; }
+    .card .role.purple { color: #9b59b6; }
+    .card .role.red { color: #e74c3c; }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+ /* Responsive */
+@media (max-width: 768px) {
+  .slider-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .slider {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+
+  .card {
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    transition: transform 0.4s ease;
+    margin: 0 auto;
+  }
+
+  /* Arrows below card */
+  .arrow-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .arrow {
+    background: #2ecc71;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 400px;
+    gap: 20px;
+  }
+
+  .arrow:hover {
+    background: #27ae60;
+  }
+
+  body::after {
+    display: none;
+  }
+
+  section.testimonials {
+      background: #e9fbf3;
+      padding: 100px 30px;
+      border-radius: 20px;
+      max-width: 1400px;
+      margin: 5px auto;
+      position: relative;
+      overflow: hidden;
+    }
+}
+
+
+  </style>
+</head>
+<body>
+  <section class="testimonials">
+    <h2>✨ Les avis de <span>nos clients</span></h2>
+    <div class="slider-wrapper">
+      <button class="arrow left">&#8592;</button>
+      <div class="slider">
+        <!-- Left (smallest) -->
+        <div class="card small">
+          <h3>Gwenaëlle</h3>
+          <span class="role green">Concessionnaire auto</span>
+          <p>Comptaways est un cabinet comptable sachant répondre à chaque attente de son client. 
+          Je recommande fortement de faire confiance à CE professionnel.</p>
+        </div>
+        <!-- Middle (biggest) -->
+        <div class="card large">
+          <h3>Catherine</h3>
+          <span class="role purple">Avocate</span>
+          <p>J’ai confié le suivi comptable de mon entreprise à Comptaways et suis entièrement satisfaite. 
+          Les déclarations sont faites sans retard. J’ai une vision claire grâce à leur tableau de bord de la trésorerie, facturation, charges diverses. 
+          C’est clair, précis, efficace et à l’heure. Je recommande vivement. Et en plus ils sont agréables !</p>
+        </div>
+        <!-- Right (medium) -->
+        <div class="card medium">
+          <h3>Rémi</h3>
+          <span class="role red">Chef cuisinier</span>
+          <p>Comptaways vous accompagne dans tous les aspects comptables de votre société. 
+          La présentation d’outils d’analyse est une aide précieuse pour le pilotage et l’arbitrage d’investissement de votre activité. 
+          Forte expertise, je vous le recommande !</p>
+        </div>
+      </div>
+      <button class="arrow right">&#8594;</button>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function(){
+      let currentIndex = 0;
+      const $slider = $(".slider");
+      const cardWidth = $(".card").outerWidth(true);
+      const totalCards = $(".card").length;
+
+      $(".arrow.right").click(function(){
+        if (currentIndex < totalCards - 1) {
+          currentIndex++;
+          $slider.css("transform", `translateX(${-cardWidth * currentIndex}px)`);
+        }
+      });
+
+      $(".arrow.left").click(function(){
+        if (currentIndex > 1) {
+          currentIndex--;
+          $slider.css("transform", `translateX(${-cardWidth * currentIndex}px)`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

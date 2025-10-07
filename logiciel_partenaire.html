@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logiciel Partenaire</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Arial", sans-serif;
+      background: #fff;
+      color: #222;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Decorative shapes */
+    .panda {
+      position: absolute;
+      top: 50%;
+      left: -60px;
+      transform: translateY(-50%);
+      width: 220px;
+      z-index: -1;
+    }
+
+    .circle {
+      position: absolute;
+      top: 35%;
+      right: -240px;
+      width: 400px;
+      height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #a889f7, #cdb7ff);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 8%;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    /* Left content */
+    .content {
+      flex: 1 1 480px;
+      max-width: 600px;
+      text-align: left;  /* text aligned right */
+      margin-left: 150px;  /* push towards right side */
+    }
+
+    .content h1 {
+      font-size: 20px;
+      font-weight: 750;
+      color: #111;
+      margin-bottom: 5px;
+    }
+
+    .content h1 span {
+      color: #222;
+      font-weight: 750;
+      border-bottom: 2px solid #f44336;
+    }
+
+    .content p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    ul li {
+      font-size: 14px;
+      margin: 12px 0;
+      position: relative;
+      padding-left: 38px;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 2px;
+    }
+
+    ul li::before {
+  content: "✔";
+  color: white;            
+  width: 22px;
+  height: 22px;
+  border: 2px solid #00c66b;     /* green border */
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: -2px;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #00c66b;           /* green fill */
+}
+
+
+    .more {
+      color: #00c66b;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      background: #f9f9f9;
+      border-radius: 30px;
+      padding: 8px 14px;
+      margin-top: 30px;
+      max-width: 420px;
+    }
+
+    .email-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 15px;
+      border-radius: 30px;
+      background: transparent;
+    }
+
+    .email-box button {
+      border: none;
+      background: #00c66b;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: 18px; /* space between input & button */
+      transition: 0.3s;
+    }
+
+    .email-box button:hover {
+      background: #00a65b;
+    }
+
+    /* Right side image */
+    .image-box {
+      flex: 1 1 380px;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .image-box img {
+      max-width: 100%;
+      height: auto;
+      width: auto;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .container {
+        flex-direction: column;
+        text-align: left;
+        padding: 40px 20px;
+        margin-left: -140px;
+      }
+
+      .content h1 {
+        font-size: 1.6rem;
+        margin-top: 25;
+      }
+
+      .content p {
+        font-size: 14px;
+        margin-top: 25px;
+      }
+
+      .content ul {
+          margin-top: 30px;
+      }
+
+      .content li {
+          font-size: 16px;
+      }
+
+      .email-box {
+        margin: 20px auto;
+        flex-direction: column;
+        
+        gap: 10px;
+      }
+
+      .email-box email {
+        margin-left: 50px;
+      }
+
+      .email-box button {
+        margin-left: 0px;
+        width: 70%;
+      }
+
+      .panda {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        display: block;
+        margin: 0 auto 20px;
+      }
+
+      .circle {
+        display: none; /* hide background circle on small screens */
+      }
+
+      .image-box img {
+        display: none;
+      }
+    .image-box img {
+      display: none;
+     }
+     .panda {
+      display: none;
+    }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Panda & Circle -->
+  <img src="images/panda1.png" alt="Panda" class="panda">
+  <div class="circle"></div>
+
+  <div class="container">
+    <!-- Left Section -->
+    <div class="content">
+      <h1>💻 Découvrez le fonctionnement <br> de notre <span>logiciel partenaire</span></h1>
+      <p>Connectez vous simplement à votre application.<br>
+         Vous avez accès à votre compta bancaire, découvrez les fonctionnalités <br> pratiques :</p>
+
+      <ul>
+        <li>Module de facturation et de relance clients.</li>
+        <li>Vos indicateurs clés. (Graphiques de trésorerie, Création de graphiques personnalisés illimité)</li>
+        <li>Synchronisation bancaire</li>
+        <li>Collecte des achats.</li>
+        <li>Bénéficiez de la valeur probante</li>
+      </ul>
+
+      <a href="#" class="more">Et plus encore ! →</a>
+
+      <div class="email-box">
+        <input type="email" placeholder="Entrez votre adresse mail" id="email">
+        <button id="subscribe">Je souscris maintenant !</button>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="image-box">
+      <img src="images/5.png" alt="Laptop and Phone Mockup">
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    // Simple jQuery form interaction
+    $(document).ready(function() {
+      $("#subscribe").click(function() {
+        let email = $("#email").val();
+        if (email === "") {
+          alert("Veuillez entrer une adresse e-mail.");
+        } else {
+          alert("Merci ! Vous avez souscrit avec : " + email);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

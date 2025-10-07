@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comptaways Navbar</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            color: #333;
+        }
+
+        .top-bar {
+            background-color: #e8d6ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 20px;
+            font-size: 12px;
+            height: 25px;
+        }
+
+        .top-left {
+            flex: 1;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .top-heart {
+            color: red;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #004a8f;
+        }
+
+        .ordre {
+            font-size: 8px;
+            line-height: 1;
+            margin-right: 5px;
+        }
+
+        .experts {
+            line-height: 1;
+        }
+
+        .navbar {
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 10px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            height: 50px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-right: 40px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            margin: 0 auto;
+            padding: 0;
+            gap: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu li {
+            cursor: pointer;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 15px;
+        }
+
+        .phone-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .btn {
+            background-color: #00d084;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 1024px) {
+            .navbar {
+                justify-content: space-between;
+            }
+
+            .menu {
+                display: none;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                z-index: 1000;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .navbar-right {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .top-left,
+            .top-right {
+                display: none; /* HIDE top bar texts on mobile */
+            }
+
+            .navbar {
+                padding: 10px 10px;
+            }
+
+            .logo {
+                font-size: 16px;
+                margin-right: 0;
+            }
+
+            .phone-icon svg {
+                width: 25px;
+                height: 25px;
+            }
+
+            /* Hide phone number + rendez-vous button on small screens */
+            .phone-1,
+            .navbar-right .btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="top-left">
+                Offre du mois: 3 mois de comptabilité offerts pour tout parrainage ,<img src="images/hero-rocket.png" height="15px" width="15px" alt="">
+            </div>
+            <div class="top-right">
+                <span class="ordre experts">ORDRE DES</span>
+                <span class="experts">EXPERTS-COMPTABLES Certifié</span>
+                <img src="./Images/france.PNG" height="15" width="15" alt="france flag">
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="./Images/panda1.png" height="30" width="30" style="margin-right:2px; margin-bottom: 5px;" alt="">
+                Comptaways.
+            </div>
+            <ul class="menu">
+                <li>Comptabilité</li>
+                <li>Créer mon entreprise</li>
+                <li>Notre appli</li>
+                <li>Tarifs</li>
+                <li>Accès client</li>
+            </ul>
+            <div class="navbar-right">
+                <div class="phone-icon">
+                    <svg width="30" height="30" viewBox="0 0 30 30">
+                        <circle cx="15" cy="15" r="15" fill="#00d084" />
+                        <rect x="6" y="10" width="18" height="10" fill="none" stroke="white" stroke-width="1.5" />
+                        <path d="M6 10 L15 15 L24 10" fill="none" stroke="white" stroke-width="1.5" />
+                        <path d="M6 20 L10 15" fill="none" stroke="white" stroke-width="1.5" />
+                        <path d="M24 20 L20 15" fill="none" stroke="white" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <span class="btn phone-1">06 99 10 75 73</span>
+                <button class="btn">Prendre rendez-vous</button>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+        </nav>
+    </header>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.menu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
